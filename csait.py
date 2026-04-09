@@ -1,15 +1,7 @@
-"""
-Биологическое действие радиации
-Веб-сайт на чистом Python (без Flask, HTML встроен в код)
-Запустите файл и откройте http://localhost:8000
-"""
 
-import http.server
-import socketserver
-from http import HTTPStatus
-import urllib.parse
+#Биологическое действие радиации
+#Веб-сайт на чистом Python (без Flask, HTML встроен в код)
 
-PORT = 8000
 
 # ==================== ДАННЫЕ САЙТА ====================
 
@@ -652,33 +644,3 @@ class RadiationSiteHandler(http.server.SimpleHTTPRequestHandler):
             """
             self.wfile.write(not_found_html.encode('utf-8'))
 
-# ==================== ЗАПУСК СЕРВЕРА ====================
-
-def main():
-    """Запуск веб-сервера"""
-    handler = RadiationSiteHandler
-    
-    try:
-        with socketserver.TCPServer(("", PORT), handler) as httpd:
-            print("=" * 60)
-            print("🌍 САЙТ 'Биологическое действие радиации' ЗАПУЩЕН!")
-            print("=" * 60)
-            print(f"📌 Главная страница: http://localhost:{PORT}")
-            print(f"📌 О проекте:        http://localhost:{PORT}/about")
-            print(f"📌 API данные:       http://localhost:{PORT}/api/data")
-            print("=" * 60)
-            print("Нажмите Ctrl+C для остановки сервера")
-            print("=" * 60)
-            
-            httpd.serve_forever()
-            
-    except KeyboardInterrupt:
-        print("\n\n🛑 Сервер остановлен")
-    except OSError as e:
-        print(f"\n❌ Ошибка: {e}")
-        print(f"👉 Порт {PORT} уже используется. Попробуйте изменить PORT в коде.")
-    except Exception as e:
-        print(f"\n❌ Неожиданная ошибка: {e}")
-
-if __name__ == '__main__':
-    main()
